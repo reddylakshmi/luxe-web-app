@@ -1,0 +1,68 @@
+{
+  "_meta": {
+    "path": "/Users/lmotati/workspace/Luxe/tokens/luxe.tokens.json",
+    "layer": "tokens",
+    "dependsOn": []
+  },
+  "luxe": {
+    "color": {
+      "obsidian": { "value": "26 24 20" },
+      "bone": { "value": "247 245 240" },
+      "warmWhite": { "value": "253 252 249" },
+      "gold": { "value": "184 151 42" },
+      "goldMist": { "value": "245 237 206" },
+      "slate": { "value": "107 103 96" },
+      "ash": { "value": "232 229 223" },
+      "merlot": { "value": "122 45 58" },
+      "sage": { "value": "74 92 78" }
+    },
+    "typography": {
+      "fontFamily": {
+        "display": { "value": "var(--font-display)" },
+        "sans": { "value": "var(--font-sans)" },
+        "mono": { "value": "var(--font-mono)" }
+      },
+      "fontWeight": {
+        "light": { "value": 300 },
+        "regular": { "value": 400 },
+        "medium": { "value": 500 }
+      },
+      "fontSize": {
+        "display": { "value": "clamp(2.5rem, 6vw, 5rem)" },
+        "title": { "value": "clamp(1.5rem, 3vw, 2.5rem)" },
+        "heading": { "value": "1.25rem" },
+        "body": { "value": "1rem" },
+        "ui": { "value": "0.875rem" },
+        "micro": { "value": "0.75rem" }
+      }
+    },
+    "spacing": {
+      "1": { "value": "4px" },
+      "2": { "value": "8px" },
+      "3": { "value": "12px" },
+      "4": { "value": "16px" },
+      "6": { "value": "24px" },
+      "8": { "value": "32px" },
+      "12": { "value": "48px" },
+      "16": { "value": "64px" },
+      "24": { "value": "96px" },
+      "32": { "value": "128px" }
+    },
+    "radius": {
+      "sm": { "value": "2px" },
+      "md": { "value": "6px" },
+      "lg": { "value": "12px" },
+      "xl": { "value": "24px" }
+    },
+    "motion": {
+      "duration": {
+        "fast": { "value": "150ms" },
+        "base": { "value": "280ms" },
+        "slow": { "value": "500ms" }
+      },
+      "easing": {
+        "standard": { "value": "cubic-bezier(0.22, 1, 0.36, 1)" }
+      }
+    }
+  }
+}

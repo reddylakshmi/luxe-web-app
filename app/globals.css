@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Path: /Users/lmotati/workspace/Luxe/app/globals.css */
+/* Layer: app */
+/* Depends on: /Users/lmotati/workspace/Luxe/tokens/build/luxe.css */
+@import "../tokens/build/luxe.css";
+
+body {
+  color: rgb(var(--luxe-obsidian));
+  background: rgb(var(--luxe-bone));
+  font-family: var(--font-sans);
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

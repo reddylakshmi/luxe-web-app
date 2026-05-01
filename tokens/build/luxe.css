@@ -1,0 +1,30 @@
+/* Generated from tokens/luxe.tokens.json */
+:root {
+  --luxe-obsidian: 26 24 20;
+  --luxe-bone: 247 245 240;
+  --luxe-warm-white: 253 252 249;
+  --luxe-gold: 184 151 42;
+  --luxe-gold-mist: 245 237 206;
+  --luxe-slate: 107 103 96;
+  --luxe-ash: 232 229 223;
+  --luxe-merlot: 122 45 58;
+  --luxe-sage: 74 92 78;
+
+  --text-display: clamp(2.5rem, 6vw, 5rem);
+  --text-title: clamp(1.5rem, 3vw, 2.5rem);
+  --text-heading: 1.25rem;
+  --text-body: 1rem;
+  --text-ui: 0.875rem;
+  --text-micro: 0.75rem;
+
+  --dur-fast: 150ms;
+  --dur-base: 280ms;
+  --dur-slow: 500ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --r-sm: 2px;
+  --r-md: 6px;
+  --r-lg: 12px;
+  --r-xl: 24px;
+}
+
