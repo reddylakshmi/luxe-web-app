@@ -195,7 +195,6 @@ export class FetchClient {
             cache: opts.cache,
             credentials: opts.credentials,
             signal: opts.signal,
-            // @ts-expect-error Next.js extends RequestInit with `next`.
             next: opts.next
           });
 

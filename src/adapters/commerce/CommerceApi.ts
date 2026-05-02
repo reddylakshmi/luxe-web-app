@@ -6,9 +6,27 @@ import {
   type Product,
   type ProductListResponse
 } from "@/entities/product";
+import {
+  ReviewListResponseSchema,
+  CustomerPhotoSchema,
+  StoreSchema,
+  type ReviewListResponse,
+  type CustomerPhoto,
+  type Store,
+} from "@/entities/review";
 import { GRAPHQL_ENDPOINT } from "@/config/env";
 import { gqlFetch } from "@/lib/gqlFetch";
-import { GET_PRODUCTS, GET_PRODUCT, SEARCH_PRODUCTS } from "@/lib/gql/productOperations";
+import {
+  GET_PRODUCTS,
+  GET_PRODUCT,
+  SEARCH_PRODUCTS,
+  GET_PRODUCT_REVIEWS,
+  GET_CUSTOMER_PHOTOS,
+  GET_WEAR_IT_WITH,
+  GET_CUSTOMERS_ALSO_LIKED,
+  GET_CUSTOMERS_ALSO_PURCHASED,
+  GET_NEARBY_STORES,
+} from "@/lib/gql/productOperations";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -34,34 +52,22 @@ export const ProductListSearchParamsSchema = z.object({
 
 // ── Queries ───────────────────────────────────────────────────────────────────
 
-/**
- * Fetches a paginated, filtered product list from the GraphQL server.
- * Uses Next.js ISR (force-cache + revalidate:60) — the GraphQL query is
- * treated as a cacheable fetch just like a REST call.
- */
 export async function getProductList(filters: ProductListFilters): Promise<ProductListResponse> {
   const data = await gqlFetch<{ products: unknown }>(GRAPHQL_ENDPOINT, GET_PRODUCTS, {
     variables: { filters },
     next: { revalidate: 60 }
-  }).catch(() =>
-    // Fallback: empty result when GraphQL server is unreachable
-    ({
-      products: {
-        items: [],
-        page: filters.page,
-        pageSize: filters.pageSize,
-        totalItems: 0
-      }
-    })
-  );
+  }).catch(() => ({
+    products: {
+      items: [],
+      page: filters.page,
+      pageSize: filters.pageSize,
+      totalItems: 0
+    }
+  }));
 
   return ProductListResponseSchema.parse(data.products);
 }
 
-/**
- * Fetches a single product by slug. Returns the product or throws (caller
- * should call notFound() on GraphQL errors so Next.js renders the 404 page).
- */
 export async function getProduct(slug: string): Promise<Product> {
   const data = await gqlFetch<{ product: unknown }>(GRAPHQL_ENDPOINT, GET_PRODUCT, {
     variables: { slug },
@@ -86,4 +92,68 @@ export async function searchProducts(
   }).catch(() => ({ searchProducts: { items: [], page, pageSize, totalItems: 0 } }));
 
   return ProductListResponseSchema.parse(data.searchProducts);
+}
+
+export async function getProductReviews(
+  productId: string,
+  page = 1,
+  pageSize = 6,
+  sortBy = "recent",
+  filterRating?: number
+): Promise<ReviewListResponse> {
+  const data = await gqlFetch<{ productReviews: unknown }>(GRAPHQL_ENDPOINT, GET_PRODUCT_REVIEWS, {
+    variables: { productId, page, pageSize, sortBy, filterRating },
+    cache: "no-store"
+  }).catch(() => ({ productReviews: { items: [], page, pageSize, totalItems: 0 } }));
+
+  return ReviewListResponseSchema.parse(data.productReviews);
+}
+
+export async function getCustomerPhotos(
+  productId: string,
+  page = 1,
+  pageSize = 9
+): Promise<CustomerPhoto[]> {
+  const data = await gqlFetch<{ customerPhotos: unknown[] }>(GRAPHQL_ENDPOINT, GET_CUSTOMER_PHOTOS, {
+    variables: { productId, page, pageSize },
+    next: { revalidate: 300 }
+  }).catch(() => ({ customerPhotos: [] }));
+
+  return z.array(CustomerPhotoSchema).parse(data.customerPhotos);
+}
+
+export async function getWearItWith(productId: string): Promise<Product[]> {
+  const data = await gqlFetch<{ wearItWith: unknown[] }>(GRAPHQL_ENDPOINT, GET_WEAR_IT_WITH, {
+    variables: { productId },
+    next: { revalidate: 300 }
+  }).catch(() => ({ wearItWith: [] }));
+
+  return z.array(ProductSchema).parse(data.wearItWith);
+}
+
+export async function getCustomersAlsoLiked(productId: string): Promise<Product[]> {
+  const data = await gqlFetch<{ customersAlsoLiked: unknown[] }>(GRAPHQL_ENDPOINT, GET_CUSTOMERS_ALSO_LIKED, {
+    variables: { productId },
+    next: { revalidate: 300 }
+  }).catch(() => ({ customersAlsoLiked: [] }));
+
+  return z.array(ProductSchema).parse(data.customersAlsoLiked);
+}
+
+export async function getCustomersAlsoPurchased(productId: string): Promise<Product[]> {
+  const data = await gqlFetch<{ customersAlsoPurchased: unknown[] }>(GRAPHQL_ENDPOINT, GET_CUSTOMERS_ALSO_PURCHASED, {
+    variables: { productId },
+    next: { revalidate: 300 }
+  }).catch(() => ({ customersAlsoPurchased: [] }));
+
+  return z.array(ProductSchema).parse(data.customersAlsoPurchased);
+}
+
+export async function getNearbyStores(productId: string, zip: string): Promise<Store[]> {
+  const data = await gqlFetch<{ nearbyStores: unknown[] }>(GRAPHQL_ENDPOINT, GET_NEARBY_STORES, {
+    variables: { productId, zip },
+    cache: "no-store"
+  }).catch(() => ({ nearbyStores: [] }));
+
+  return z.array(StoreSchema).parse(data.nearbyStores);
 }

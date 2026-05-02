@@ -7,6 +7,7 @@ export type GqlFetchOptions = {
   cache?: RequestCache;
   next?: { revalidate?: number; tags?: string[] };
   signal?: AbortSignal;
+  token?: string;
 };
 
 export async function gqlFetch<T>(
@@ -14,13 +15,14 @@ export async function gqlFetch<T>(
   query: string,
   options: GqlFetchOptions = {}
 ): Promise<T> {
-  const { variables = {}, cache, next, signal } = options;
+  const { variables = {}, cache, next, signal, token } = options;
 
   const res = await fetch(url, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Accept: "application/json"
+      Accept: "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
     body: JSON.stringify({ query, variables }),
     cache,

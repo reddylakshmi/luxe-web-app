@@ -12,8 +12,10 @@ const config: Config = {
       colors: luxeTokens.colors,
       spacing: luxeTokens.spacing,
       borderRadius: luxeTokens.radii,
-      fontSize: luxeTokens.typography.fontSize,
-      fontFamily: luxeTokens.typography.fontFamily,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      fontSize: luxeTokens.typography.fontSize as any,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      fontFamily: luxeTokens.typography.fontFamily as any,
       transitionDuration: luxeTokens.motion.durations,
       transitionTimingFunction: luxeTokens.motion.easing
     }

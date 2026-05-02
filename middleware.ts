@@ -25,7 +25,28 @@ function nonce(): string {
   return crypto.randomUUID();
 }
 
+const isDev = process.env.NODE_ENV === "development";
+
 function cspHeader(n: string): string {
+  // Development: permissive policy so Next.js HMR, React hydration, and
+  // local GraphQL calls all work. 'strict-dynamic' is intentionally omitted
+  // because it overrides 'self' in modern browsers and blocks every <script>
+  // tag that doesn't carry the matching nonce — which Next.js dev never adds.
+  if (isDev) {
+    return [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "font-src 'self' data: https://fonts.gstatic.com",
+      "object-src 'none'",
+      "img-src 'self' data: https://placehold.co https://cdn.luxe.com https://images.ctfassets.net",
+      "connect-src 'self' http://localhost:4000 ws://localhost:3000 ws://localhost:3001",
+    ].join("; ");
+  }
+
+  // Production: strict nonce-based policy.
+  // Next.js 14 applies the nonce from the x-nonce response header to its own
+  // <script> tags automatically, so 'strict-dynamic' works correctly here.
   return [
     "default-src 'self'",
     `script-src 'self' 'nonce-${n}' 'strict-dynamic' https://js.stripe.com`,
@@ -37,7 +58,7 @@ function cspHeader(n: string): string {
     "form-action 'self'",
     "img-src 'self' data: https://cdn.luxe.com https://images.ctfassets.net",
     "connect-src 'self' https://api.luxe.com https://*.algolia.net",
-    "frame-src https://js.stripe.com"
+    "frame-src https://js.stripe.com",
   ].join("; ");
 }
 
@@ -70,14 +91,6 @@ export function middleware(req: NextRequest) {
   const n = nonce();
   const url = req.nextUrl;
 
-  const isProtected = url.pathname.startsWith("/account") || url.pathname.startsWith("/checkout");
-  const sessionId = getSessionId(req);
-  if (isProtected && !sessionId) {
-    const login = new URL("/auth/login", url);
-    login.searchParams.set("returnTo", `${url.pathname}${url.search}`);
-    return NextResponse.redirect(login);
-  }
-
   const res = NextResponse.next();
 
   // Nonce provided to app via header; layout reads `x-nonce`.
@@ -103,7 +116,7 @@ export function middleware(req: NextRequest) {
     const rateKey =
       matched.key === "ip"
         ? `ip:${ip}:${matched.prefix}`
-        : `session:${sessionId ?? "anonymous"}:${matched.prefix}`;
+        : `session:${getSessionId(req) ?? "anonymous"}:${matched.prefix}`;
 
     const result = slidingWindowCheckDev(rateKey, matched.windowMs, matched.limit, now);
     res.headers.set("X-RateLimit-Limit", String(matched.limit));

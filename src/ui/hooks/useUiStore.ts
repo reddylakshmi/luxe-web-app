@@ -7,10 +7,6 @@ type UiState = {
   openCartDrawer: () => void;
   closeCartDrawer: () => void;
   toggleCartDrawer: () => void;
-
-  isSearchOpen: boolean;
-  openSearchOverlay: () => void;
-  closeSearchOverlay: () => void;
 };
 
 export const useUiStore = create<UiState>((set) => ({
@@ -18,8 +14,4 @@ export const useUiStore = create<UiState>((set) => ({
   openCartDrawer: () => set({ isCartDrawerOpen: true }),
   closeCartDrawer: () => set({ isCartDrawerOpen: false }),
   toggleCartDrawer: () => set((s) => ({ isCartDrawerOpen: !s.isCartDrawerOpen })),
-
-  isSearchOpen: false,
-  openSearchOverlay: () => set({ isSearchOpen: true }),
-  closeSearchOverlay: () => set({ isSearchOpen: false }),
 }));

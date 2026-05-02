@@ -4,6 +4,8 @@ import * as React from "react";
 import Link from "next/link";
 import { useCart } from "@/ui/hooks/useCart";
 import { useUiStore } from "@/ui/hooks/useUiStore";
+import { useAuth, useAuthHydrated } from "@/ui/hooks/useAuth";
+import { NavSearch } from "@/ui/molecules/NavSearch";
 
 // ── Nav structure ─────────────────────────────────────────────────────────────
 
@@ -95,28 +97,53 @@ function CartBadge() {
   );
 }
 
-// ── Icons ─────────────────────────────────────────────────────────────────────
+// ── Account icon / user avatar ────────────────────────────────────────────────
 
-function SearchIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-      <circle cx="11" cy="11" r="6" /><path strokeLinecap="round" d="M21 21l-4.35-4.35" />
-    </svg>
-  );
-}
+function AccountButton() {
+  const { user } = useAuth();
+  const hydrated = useAuthHydrated();
 
-function AccountIcon() {
+  if (hydrated && user) {
+    const initials = `${user.firstName[0] ?? ""}${user.lastName[0] ?? ""}`.toUpperCase();
+    return (
+      <Link
+        href={"/account" as any}
+        aria-label="My account"
+        className="flex h-8 w-8 items-center justify-center rounded-full bg-obsidian text-micro font-semibold text-bone transition-opacity hover:opacity-80"
+        title={`${user.firstName} ${user.lastName}`}
+      >
+        {initials}
+      </Link>
+    );
+  }
+
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-      <circle cx="12" cy="7" r="4" />
-    </svg>
+    <Link href={"/account" as any} aria-label="Account" className="transition-colors hover:text-slate">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-5 w-5"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        strokeWidth={1.5}
+      >
+        <path strokeLinecap="round" strokeLinejoin="round" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </svg>
+    </Link>
   );
 }
 
 function BagIcon() {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className="h-5 w-5"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth={1.5}
+    >
       <path strokeLinecap="round" strokeLinejoin="round" d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18" />
       <path strokeLinecap="round" strokeLinejoin="round" d="M16 10a4 4 0 0 1-8 0" />
     </svg>
@@ -128,7 +155,7 @@ function BagIcon() {
 export function SiteNav() {
   const [open, setOpen] = React.useState<string | null>(null);
   const leaveTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-  const { openSearchOverlay, toggleCartDrawer } = useUiStore();
+  const { toggleCartDrawer } = useUiStore();
 
   function enter(label: string) {
     if (leaveTimer.current) clearTimeout(leaveTimer.current);
@@ -166,7 +193,10 @@ export function SiteNav() {
         {/* Centre nav links */}
         <div className="flex items-center gap-8">
           {NAV.map((item) => (
-            <div key={item.label} onMouseEnter={() => item.sections.length ? enter(item.label) : setOpen(null)}>
+            <div
+              key={item.label}
+              onMouseEnter={() => (item.sections.length ? enter(item.label) : setOpen(null))}
+            >
               <Link
                 href={item.href as any}
                 onClick={closeMenu}
@@ -182,19 +212,15 @@ export function SiteNav() {
           ))}
         </div>
 
-        {/* Right icons */}
-        <div className="flex min-w-[96px] items-center justify-end gap-5">
+        {/* Right: inline search + account + bag */}
+        <div className="flex items-center gap-4">
+          <NavSearch />
+          <AccountButton />
           <button
-            aria-label="Search"
-            onClick={openSearchOverlay}
-            className="transition-colors hover:text-slate"
+            aria-label="Bag"
+            onClick={toggleCartDrawer}
+            className="relative transition-colors hover:text-slate"
           >
-            <SearchIcon />
-          </button>
-          <Link href={"/account" as any} aria-label="Account" className="transition-colors hover:text-slate">
-            <AccountIcon />
-          </Link>
-          <button aria-label="Bag" onClick={toggleCartDrawer} className="relative transition-colors hover:text-slate">
             <BagIcon />
             <CartBadge />
           </button>

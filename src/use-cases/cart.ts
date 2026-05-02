@@ -4,7 +4,7 @@ import type { Product } from "@/entities/product";
 
 export function sumLineItems(items: CartLineItem[]): Money {
   if (items.length === 0) return { currency: "USD", amount: 0 };
-  const currency = items[0].unitPrice.currency;
+  const currency = items[0]!.unitPrice.currency;
   const amount = items.reduce((sum, item) => sum + item.lineTotal.amount, 0);
   return { currency, amount };
 }

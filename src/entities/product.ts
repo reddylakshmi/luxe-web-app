@@ -54,7 +54,15 @@ export const ProductSchema = z.object({
   variants: z.array(ProductVariantSchema).min(1),
   defaultVariantId: z.string().min(1),
   tags: z.array(z.string().min(1)).default([]),
-  updatedAt: z.string().datetime()
+  updatedAt: z.string().datetime(),
+  isBestSeller: z.boolean().default(false),
+  rating: z.number().min(0).max(5).nullable().optional(),
+  reviewCount: z.number().int().nonnegative().nullable().optional(),
+  fitTypes: z.array(z.string()).default([]),
+  details: z.array(z.string()).default([]),
+  sizeFit: z.string().nullable().optional(),
+  fabricCare: z.string().nullable().optional(),
+  shippingReturns: z.string().nullable().optional(),
 });
 
 export type Product = z.infer<typeof ProductSchema>;

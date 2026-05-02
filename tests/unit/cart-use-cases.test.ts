@@ -26,6 +26,9 @@ const makeProduct = (overrides: Partial<Product["variants"][0]> = {}): Product =
   defaultVariantId: "v_1",
   tags: [],
   updatedAt: new Date().toISOString(),
+  isBestSeller: false,
+  fitTypes: [],
+  details: [],
   variants: [
     {
       id: "v_1",

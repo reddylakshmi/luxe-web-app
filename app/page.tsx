@@ -8,17 +8,17 @@ const CATEGORIES = [
   {
     label: "Women",
     href: "/products?category=women",
-    img: "https://placehold.co/600x800/f5e6e0/5c3d2e?text=Women",
+    img: "https://placehold.co/600x800/f5e6e0/5c3d2e.png?text=Women",
   },
   {
     label: "Men",
     href: "/products?category=men",
-    img: "https://placehold.co/600x800/c4d5e8/1a2a4a?text=Men",
+    img: "https://placehold.co/600x800/c4d5e8/1a2a4a.png?text=Men",
   },
   {
     label: "Kids",
     href: "/products?category=kids",
-    img: "https://placehold.co/600x800/d4e8c4/1a4a1a?text=Kids",
+    img: "https://placehold.co/600x800/d4e8c4/1a4a1a.png?text=Kids",
   },
 ];
 

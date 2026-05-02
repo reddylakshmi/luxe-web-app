@@ -48,7 +48,9 @@ const nextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "cdn.luxe.com" },
       { protocol: "https", hostname: "images.ctfassets.net" },
-      { protocol: "https", hostname: "placehold.co" }
+      { protocol: "https", hostname: "placehold.co" },
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "picsum.photos" }
     ]
   },
   async headers() {

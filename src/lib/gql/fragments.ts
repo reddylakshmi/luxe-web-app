@@ -40,6 +40,50 @@ export const PRODUCT_FIELDS = `
   defaultVariantId
   tags
   updatedAt
+  isBestSeller
+  rating
+  reviewCount
+  fitTypes
+  details
+  sizeFit
+  fabricCare
+  shippingReturns
+`;
+
+export const REVIEW_FIELDS = `
+  id
+  productId
+  userName
+  rating
+  title
+  body
+  date
+  helpfulCount
+  verifiedPurchase
+  photos
+`;
+
+export const CUSTOMER_PHOTO_FIELDS = `
+  id
+  productId
+  imageUrl
+  userName
+  caption
+  likes
+  date
+`;
+
+export const STORE_FIELDS = `
+  id
+  name
+  address
+  city
+  state
+  zip
+  phone
+  distance
+  inStock
+  quantity
 `;
 
 export const CART_LINE_ITEM_FIELDS = `
